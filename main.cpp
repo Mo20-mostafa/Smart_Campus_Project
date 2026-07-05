@@ -13,7 +13,6 @@
 #include <vector>
 #include <typeinfo>
 
-// استدعاء الموديولات الخاصة بمشروعك
 #include "src/Modules/Hardware.h"
 #include "src/Modules/Food.h"
 #include "src/Modules/Media.h"
@@ -21,7 +20,6 @@
 #include "src/Modules/Staff.h"
 #include "src/Modules/Payment.h"
 
-// 1. دالة حفظ البيانات (نفس الكود بتاعك بالظبط)
 void saveInventory(const std::vector<Resource*>& inventory) {
     std::ofstream outFile("inventory.txt");
     if (outFile.is_open()) {
@@ -38,7 +36,6 @@ void saveInventory(const std::vector<Resource*>& inventory) {
     }
 }
 
-// 2. دالة تحميل البيانات (نفس الكود بتاعك بالظبط)
 void loadInventory(std::vector<Resource*>& inventory) {
     std::ifstream inFile("inventory.txt");
     if (!inFile.is_open()) return;
@@ -75,7 +72,7 @@ int main(int argc, char *argv[]) {
         inventory.push_back(new Media(301, "C++ Programming", 800, 10, "Hardcover"));
     }
 
-    // --- إعداد واجهة Qt ---
+
     QWidget window;
     window.setWindowTitle("Smart Campus System - GUI");
     window.resize(800, 500);
@@ -94,7 +91,6 @@ int main(int argc, char *argv[]) {
     table->setStyleSheet("background-color: white;");
     mainLayout->addWidget(table);
 
-    // دالة تحديث الجدول
     auto refreshUI = [&]() {
         table->setRowCount(0);
         for (int i = 0; i < inventory.size(); ++i) {
@@ -118,7 +114,7 @@ int main(int argc, char *argv[]) {
     btnLayout->addWidget(btnSave);
     mainLayout->addLayout(btnLayout);
 
-    // --- الربط بالـ Logic بتاعك ---
+
 
     QObject::connect(btnBuy, &QPushButton::clicked, [&]() {
         bool ok;
@@ -140,7 +136,7 @@ int main(int argc, char *argv[]) {
                     QString card = QInputDialog::getText(&window, "Payment", "Enter 16-digit card:");
                     if (Payment::validateCard(card.toStdString())) {
                         QMessageBox::information(&window, "Success", "Payment Successful!");
-                        refreshUI(); // تحديث الجدول عشان المخزن نقص
+                        refreshUI();
                     }
                     found = true;
                     break;
